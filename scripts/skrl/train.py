@@ -159,6 +159,11 @@ class RLCPGMonitoringCallback:
                 else:
                     isaac_env = unwrapped_env
 
+                # 地形等級、終止原因、速度誤差：Isaac Lab 給的是 float，skrl 只收 tensor 會略過，這裡補記
+                for key, value in isaac_env.extras.get("log", {}).items():
+                    if isinstance(value, (int, float)):
+                        self.tb_writer.add_scalar(key, value, self.step_count)
+
                 # 獲取 action term
                 action_term = isaac_env.action_manager.get_term("joint_action")
 
