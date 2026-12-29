@@ -163,10 +163,10 @@ class SpiderSceneCfg(InteractiveSceneCfg):
         actuators={
             "body": ImplicitActuatorCfg(
                 joint_names_expr=[".*"],
-                effort_limit_sim=15.0,
+                effort_limit_sim=1.961,    # LX-224: 20 kg·cm @ 7.4 V (same as the URDF)
                 stiffness=60.0,
                 damping=2.0,
-                velocity_limit_sim=42.0
+                velocity_limit_sim=5.236,  # LX-224: 0.20 s/60° @ 7.4 V
             ),
         },
         soft_joint_pos_limit_factor=0.95,
