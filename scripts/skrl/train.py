@@ -326,11 +326,11 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
     # 保存原始的 post_interaction
     original_post_interaction = runner.agent.post_interaction
     
-    def custom_post_interaction(timestep, timesteps):
+    def custom_post_interaction(*, timestep, timesteps):
         """自定義的 post_interaction，加入監控"""
         # 調用原始的 post_interaction
         if original_post_interaction is not None:
-            original_post_interaction(timestep, timesteps)
+            original_post_interaction(timestep=timestep, timesteps=timesteps)
         # 調用監控回調
         monitoring_callback(timestep, timesteps)
     
