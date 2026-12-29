@@ -74,3 +74,6 @@ tests/
 teacher_data*.pt
 teacher_replay.pt
 dagger_obs.pt
+
+# Robot USD (regenerated from the URDF, ~300 MB)
+/assets/
