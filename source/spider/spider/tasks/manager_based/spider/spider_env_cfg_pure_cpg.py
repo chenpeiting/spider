@@ -396,8 +396,8 @@ class SpiderSceneCfg(InteractiveSceneCfg):
             joint_pos={
                 "body_leg_0": 0.0, "leg_0_1_2": 0.0, "leg_0_2_3": 0.0,
                 "body_leg_1": 0.0, "leg_1_1_2": 0.0, "leg_1_2_3": 0.0,
-                "body_leg_2": -0.8, "leg_2_1_2": 0.0, "leg_2_2_3": 0.0,
-                "body_leg_3": 0.8, "leg_3_1_2": 0.0, "leg_3_2_3": 0.0,
+                "body_leg_2": 0.0, "leg_2_1_2": 0.0, "leg_2_2_3": 0.0,
+                "body_leg_3": 0.0, "leg_3_1_2": 0.0, "leg_3_2_3": 0.0,
                 "body_leg_4": 0.0, "leg_4_1_2": 0.0, "leg_4_2_3": 0.0,
                 "body_leg_5": 0.0, "leg_5_1_2": 0.0, "leg_5_2_3": 0.0,
             },

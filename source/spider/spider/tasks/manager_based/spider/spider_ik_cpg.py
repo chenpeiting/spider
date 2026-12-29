@@ -11,10 +11,8 @@ IK-based CPG Controller for Spider 6-legged Robot
   R0 = 0.130 m   (站立時足端到 mount 的水平距離)
   Z_HIP = -0.100 m (站立時足端在 leg-local frame 的 z)
 
-URDF 對齊（根據 init_state 反推）
-  body_leg_2 init = -0.8 rad  → leg2 站立時 hip 應收斂到 ≈ -π/4
-  body_leg_3 init = +0.8 rad  → leg3 站立時 hip 應收斂到 ≈ +π/4
-  其他 4 隻腳 init = 0         → hip 站立時應為 0
+URDF 對齊（新版 spiderpi.urdf，前腳偏差已在模型內修正）
+  6 隻腳 init hip = 0 → 即對稱六角站姿（前/後角 ±45°、中側 ±90°）
 
 Convention（與 MATLAB 一致）
   leg-local +x = outward direction (where leg points when hip joint = 0)
@@ -55,13 +53,12 @@ MOUNT_POS = [
 ]
 
 # β[i] = 該腳 leg-local +x 軸在 body frame 的角度
-#   legs 0/1/4/5: URDF init hip=0 → +x 對齊「外展」方向
-#   legs 2/3:     URDF init hip=∓0.8 → +x 沿 body ±Y，再由 hip 旋 ±π/4 到前角
+#   新版 URDF：hip=0 時每隻腳 +x 都已對齊「外展」方向（= OUT_ANGLE）
 BETA = [
      3 * math.pi / 4,   # leg 0
          math.pi / 2,   # leg 1
-         math.pi / 2,   # leg 2
-        -math.pi / 2,   # leg 3
+         math.pi / 4,   # leg 2
+        -math.pi / 4,   # leg 3
     -3 * math.pi / 4,   # leg 4
         -math.pi / 2,   # leg 5
 ]
@@ -129,7 +126,7 @@ class IKCPGAction(JointPositionAction):
 
         # static_stand 模式下直接送出的 18 維 joint vector
         # = URDF init hip + 可調 femur/tibia（試 sign 用）
-        urdf_init_hip = [0.0, 0.0, -0.8, 0.8, 0.0, 0.0]
+        urdf_init_hip = [0.0] * 6
         debug_target = []
         for h in urdf_init_hip:
             debug_target.extend([h, cfg.debug_femur, cfg.debug_tibia])
